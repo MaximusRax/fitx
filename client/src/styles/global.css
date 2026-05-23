@@ -1062,6 +1062,48 @@ body {
   cursor: not-allowed;
 }
 
+/* Fix card wobbling - Add this exact code */
+.feature-card,
+.class-card,
+.plan-card,
+.info-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  will-change: auto;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transform: none;
+  -webkit-transform: none;
+}
+
+.feature-card:hover,
+.class-card:hover,
+.plan-card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* Prevent wobble on feature icon */
+.feature-icon-wrapper,
+.class-icon {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Remove all transform Z hacks */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fix for mobile touch */
+@media (hover: none) {
+
+  .feature-card:hover,
+  .class-card:hover,
+  .plan-card:hover {
+    transform: none;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-container {
