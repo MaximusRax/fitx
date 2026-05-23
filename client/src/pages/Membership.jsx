@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 
 const Membership = () => {
   const [isAnnual, setIsAnnual] = useState(false);
 
-  const plans = [
+  const plans = useMemo(() => [
     {
       name: 'Basic',
       monthlyPrice: 39,
@@ -51,7 +51,7 @@ const Membership = () => {
       popular: false,
       color: '#FEFD99',
     },
-  ];
+  ], []);
 
   return (
     <motion.div
@@ -59,19 +59,20 @@ const Membership = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
     >
       <div className="membership-hero">
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           Choose Your Plan
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
           Start your fitness journey today
         </motion.p>
@@ -80,7 +81,7 @@ const Membership = () => {
           className="toggle-container"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
         >
           <span className={`toggle-label ${!isAnnual ? 'active' : ''}`}>
             Monthly
@@ -88,11 +89,12 @@ const Membership = () => {
           <button
             className={`toggle-switch ${isAnnual ? 'active' : ''}`}
             onClick={() => setIsAnnual(!isAnnual)}
+            aria-label="Toggle annual pricing"
           >
             <motion.div
               className="toggle-handle"
               layout
-              transition={{ type: 'spring', stiffness: 700, damping: 30 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 30 }}
             />
           </button>
           <span className={`toggle-label ${isAnnual ? 'active' : ''}`}>
@@ -108,10 +110,16 @@ const Membership = () => {
             <motion.div
               key={plan.name}
               className={`plan-card ${plan.popular ? 'popular' : ''}`}
-              initial={{ opacity: 0, y: 60 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              whileHover={{ y: -10 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.3 + index * 0.15,
+                type: "spring",
+                stiffness: 300,
+                damping: 25,
+              }}
+              whileHover={{ y: -5 }}
             >
               {plan.popular && (
                 <div className="popular-badge">Most Popular</div>
@@ -125,10 +133,10 @@ const Membership = () => {
                     <motion.span
                       key={isAnnual ? 'annual' : 'monthly'}
                       className="price-amount"
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -20 }}
-                      transition={{ duration: 0.3 }}
+                      exit={{ opacity: 0, y: -15 }}
+                      transition={{ duration: 0.2 }}
                     >
                       {isAnnual ? plan.annualPrice : plan.monthlyPrice}
                     </motion.span>
@@ -142,9 +150,9 @@ const Membership = () => {
                   <motion.li
                     key={i}
                     className="feature-item"
-                    initial={{ opacity: 0, x: -30 }}
+                    initial={{ opacity: 0, x: -15 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
+                    transition={{ delay: 0.5 + i * 0.05, duration: 0.3 }}
                   >
                     {feature.included ? (
                       <Check size={22} className="feature-included" />
@@ -162,13 +170,14 @@ const Membership = () => {
                 className="plan-button"
                 style={{
                   background: plan.popular
-                    ? `linear-gradient(135deg, ${plan.color}, #9FCBAD)`
+                    ? plan.color
                     : 'transparent',
-                  border: `2px solid ${plan.color}`,
+                  border: `1.5px solid ${plan.color}`,
                   color: plan.popular ? '#1A1825' : plan.color,
                 }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
                 Get Started
               </motion.button>

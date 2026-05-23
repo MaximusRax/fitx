@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef, useMemo } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Clock, Users, Dumbbell } from 'lucide-react';
 
 const Classes = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const gridRef = useRef(null);
 
-  const classes = [
+  const classes = useMemo(() => [
     {
       id: 1,
       title: 'HIIT',
@@ -66,13 +67,16 @@ const Classes = () => {
       instructor: 'Emma Wilson',
       color: '#FEFD99',
     },
-  ];
+  ], []);
 
-  const categories = ['all', 'cardio', 'strength', 'mindfulness'];
+  const categories = useMemo(() => ['all', 'cardio', 'strength', 'mindfulness'], []);
 
-  const filteredClasses = selectedCategory === 'all'
-    ? classes
-    : classes.filter(c => c.category === selectedCategory);
+  const filteredClasses = useMemo(() =>
+    selectedCategory === 'all'
+      ? classes
+      : classes.filter(c => c.category === selectedCategory),
+    [selectedCategory, classes]
+  );
 
   return (
     <motion.div
@@ -80,19 +84,20 @@ const Classes = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
     >
       <div className="classes-hero">
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           Our Classes
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
           Find the perfect class for your fitness journey
         </motion.p>
@@ -105,27 +110,37 @@ const Classes = () => {
               key={category}
               className={`filter-btn ${selectedCategory === category ? 'active' : ''}`}
               onClick={() => setSelectedCategory(category)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
             </motion.button>
           ))}
         </div>
 
-        <motion.div className="classes-grid" layout>
+        <motion.div
+          className="classes-grid"
+          ref={gridRef}
+          layout
+        >
           <AnimatePresence mode="popLayout">
-            {filteredClasses.map((classItem) => (
+            {filteredClasses.map((classItem, index) => (
               <motion.div
                 key={classItem.id}
                 className="class-card"
                 layout
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4 }}
-                whileHover={{ y: -10 }}
-                style={{ '--card-color': classItem.color }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{
+                  duration: 0.3,
+                  delay: index * 0.05,
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 25,
+                }}
+                whileHover={{ y: -5 }}
               >
                 <div className="class-icon" style={{ color: classItem.color }}>
                   <Dumbbell size={28} />
@@ -147,6 +162,7 @@ const Classes = () => {
                   className="book-btn"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
                   Book Class
                 </motion.button>

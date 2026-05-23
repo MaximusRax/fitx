@@ -1,6 +1,6 @@
 // server/seed.js
 const mongoose = require("mongoose");
-const Class = require("./models/Class");
+const Class = require("../models/Class.js");
 require("dotenv").config();
 
 const classes = [

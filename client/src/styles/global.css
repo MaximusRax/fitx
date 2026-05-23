@@ -201,11 +201,7 @@ body {
   background-position: center;
 }
 
-@media (max-width: 768px) {
-  .hero {
-    background-position: top right;
-  }
-}
+
 
 .hero-container {
   max-width: 1400px;
@@ -547,7 +543,10 @@ body {
 .classes-page {
   padding-top: 120px;
   min-height: 100vh;
-  background: var(--dark);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url("/background.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* background: var(--dark); */
 }
 
 .classes-hero {
@@ -702,7 +701,10 @@ body {
 .membership-page {
   padding-top: 120px;
   min-height: 100vh;
-  background: var(--dark);
+  /* background: var(--dark); */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url("/background.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
 .membership-hero {
@@ -909,7 +911,10 @@ body {
 .contact-page {
   padding-top: 120px;
   min-height: 100vh;
-  background: var(--dark);
+  /* background: var(--dark); */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url("/background.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .contact-hero {
@@ -1090,6 +1095,25 @@ body {
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+  }
+
+  .hero {
+    background-position: top right;
+  }
+
+  .classes-page {
+    background-size: cover;
+    background-position: top left;
+  }
+
+  .membership-page {
+    background-size: cover;
+    background-position: top left;
+  }
+
+  .contact-page {
+    background-size: cover;
+    background-position: top left;
   }
 
   .cta-button {

@@ -28,43 +28,81 @@ const Home = () => {
     { number: '98%', label: 'Satisfaction Rate' },
   ];
 
+  // Animation variants for stagger children
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.25, 0.46, 0.45, 0.94],
+      },
+    },
+  };
+
   return (
     <div className="home">
-      <section className="hero" >
+      {/* Hero Section */}
+      <section className="hero">
         <div className="hero-container">
           {/* Left Content */}
           <motion.div
             className="hero-text"
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{
+              duration: 0.8,
+              ease: [0.25, 0.46, 0.45, 0.94],
+            }}
           >
             <motion.div
               className="hero-badge"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
               <span className="hero-badge-dot" />
               Premium Fitness Experience
             </motion.div>
 
-            <h1 className="hero-title">
+            <motion.h1
+              className="hero-title"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               Build Your
               <br />
               <span>Dream Body</span>
-            </h1>
+            </motion.h1>
 
-            <p className="hero-subtitle">
+            <motion.p
+              className="hero-subtitle"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
               Transform your physique with expert guidance, modern equipment,
               and personalized training programs designed for real results.
-            </p>
+            </motion.p>
 
             <motion.div
               className="hero-buttons"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
             >
               <motion.button
                 className="primary-button"
@@ -84,32 +122,25 @@ const Home = () => {
 
             {/* Quick Stats */}
             <motion.div
-              style={{
-                display: 'flex',
-                gap: '2rem',
-                marginTop: '3rem',
-                opacity: 0.8
-              }}
+              className="hero-quick-stats"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
             >
               <div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--teal)' }}>500+</div>
-                <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>Members</div>
+                <div className="quick-stat-number">500+</div>
+                <div className="quick-stat-label">Members</div>
               </div>
               <div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--teal)' }}>50+</div>
-                <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>Classes</div>
+                <div className="quick-stat-number">50+</div>
+                <div className="quick-stat-label">Classes</div>
               </div>
               <div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--teal)' }}>15+</div>
-                <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>Trainers</div>
+                <div className="quick-stat-number">15+</div>
+                <div className="quick-stat-label">Trainers</div>
               </div>
             </motion.div>
           </motion.div>
-
-          {/* Right Content - Bodybuilder */}
 
         </div>
       </section>
@@ -119,27 +150,34 @@ const Home = () => {
         <div className="container">
           <motion.div
             className="section-header"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={containerVariants}
           >
-            <div className="section-tag">Why Choose Us</div>
-            <h2 className="section-title">Built for Results</h2>
-            <p className="section-subtitle">
+            <motion.div className="section-tag" variants={itemVariants}>
+              Why Choose Us
+            </motion.div>
+            <motion.h2 className="section-title" variants={itemVariants}>
+              Built for Results
+            </motion.h2>
+            <motion.p className="section-subtitle" variants={itemVariants}>
               Everything you need to achieve your fitness goals
-            </p>
+            </motion.p>
           </motion.div>
 
-          <div className="features-grid">
+          <motion.div
+            className="features-grid"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={containerVariants}
+          >
             {features.map((feature, index) => (
               <motion.div
                 key={index}
                 className="feature-card"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                viewport={{ once: true }}
+                variants={itemVariants}
                 whileHover={{ y: -5 }}
               >
                 <div className="feature-icon-wrapper">
@@ -149,7 +187,7 @@ const Home = () => {
                 <p>{feature.description}</p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -158,19 +196,16 @@ const Home = () => {
         <div className="container">
           <motion.div
             className="stats-grid"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={containerVariants}
           >
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
                 className="stat-item"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
+                variants={itemVariants}
               >
                 <div className="stat-number">{stat.number}</div>
                 <div className="stat-label">{stat.label}</div>
@@ -185,10 +220,10 @@ const Home = () => {
         <div className="container">
           <motion.div
             className="cta-content"
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
             <Sparkles size={32} style={{ color: 'var(--teal)', marginBottom: '1.5rem' }} />
             <h2>Ready to Transform?</h2>
